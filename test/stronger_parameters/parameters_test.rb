@@ -355,12 +355,22 @@ describe StrongerParameters::Parameters do
       end
     end
 
-    it "does not traverse already-permitted constraint results again" do
+    it "permits children added to an already-permitted constraint result" do
+      value = params({}).permit!
+      value[:child] = {name: "Ada"}
+      refute_predicate value[:child], :permitted?
+
+      permitted = params(value:).permit(value: ActionController::Parameters.anything)
+
+      permitted.to_h.must_equal "value" => {"child" => {"name" => "Ada"}}
+    end
+
+    it "does not call permit! on an already-permitted constraint result" do
       value = params(items: [{name: "Ada"}]).permit!
       source = params(value:)
       filtered = params({})
 
-      value.stub(:permit!, -> { flunk "must not traverse already-permitted results" }) do
+      value.stub(:permit!, -> { flunk "must not call permit! on an already-permitted result" }) do
         source.send(:hash_filter, filtered, {value: ActionController::Parameters.anything})
       end
       assert_same value, filtered[:value]

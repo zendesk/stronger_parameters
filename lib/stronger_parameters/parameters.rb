@@ -236,7 +236,11 @@ module StrongerParameters
     def permit_constraint_value(value)
       case value
       when ActionController::Parameters
-        value.permit! unless value.permitted?
+        if value.permitted?
+          value.each_value { |child| permit_constraint_value(child) }
+        else
+          value.permit!
+        end
       when Array
         value.each { |item| permit_constraint_value(item) }
       end
