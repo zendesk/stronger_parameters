@@ -1,6 +1,9 @@
 # NEXT
+
+# v2.25.1
 - Remove sensitive data from logs for nested parameters
 - Store `action_on_invalid_parameters` override per fiber, not process-wide.
+- Permit unpermitted descendants of already-permitted constraint results on Rails main. ([#165](https://github.com/zendesk/stronger_parameters/pull/165))
 
 # v2.25.0
 - Add a `sentinel:` option to `Parameters.bigid` to allow a sentinel value outside the normal range. ([#159](https://github.com/zendesk/stronger_parameters/pull/159))
